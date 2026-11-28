@@ -43,11 +43,18 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         // URLs publiques
                         .requestMatchers(
-                                "/api/v1/auth/**",
+                                // Seules ces routes d'auth sont publiques : /me et
+                                // /change-password exigent un utilisateur connecte.
+                                "/api/v1/auth/login",
+                                "/api/v1/auth/refresh",
+                                "/api/v1/auth/logout",
+                                "/actuator/health",
                                 "/api/v1/health",
                                 "/swagger-ui/**",
                                 "/swagger-ui.html",
                                 "/v3/api-docs/**",
+                                "/actuator/health/liveness",
+                                "/actuator/health/readiness",
                                 "/api-docs/**"
 
                         ).permitAll()
